@@ -14,7 +14,18 @@
         <p>O universo da tecnologia em um só lugar</p>
     </header>
 
+    <!-- Controle do menu usando somente CSS -->
+    <input type="checkbox" id="menu-toggle">
+
+    <label for="menu-toggle" class="abrir-menu" aria-label="Abrir menu">
+        <span>&#9776;</span>
+    </label>
+
     <nav>
+        <label for="menu-toggle" class="fechar-menu" aria-label="Fechar menu">
+            <span>&times;</span>
+        </label>
+
         <ul class="menu-lista">
             <li><a href="index.html">Início</a></li>
             <li><a href="detalhes.html">Detalhes</a></li>
@@ -25,7 +36,7 @@
 
     <main>
 
-        <section>
+        <section class="objetos-tema">
             <h2>Explore o mundo da tecnologia</h2>
 
             <article>
@@ -78,4 +89,6 @@
 
 </body>
 </html>
+
+
 
