@@ -1,10 +1,10 @@
 
 /* =========================================
    LAYOUT 1 — TECH EM FOCO
-   MENU VERTICAL FIXO
+   TAREFA 7 — RESPONSIVIDADE E MENU
 ========================================= */
 
-/* VARIÁVEIS DE CORES E FONTES */
+/* VARIÁVEIS */
 :root {
     --cor-principal: #2563eb;
     --cor-menu: #172554;
@@ -18,26 +18,37 @@
 
     --fonte-principal: Arial, Helvetica, sans-serif;
     --fonte-titulos: Georgia, serif;
-
     --espacamento: 20px;
 }
 
 /* RESET */
 * {
     box-sizing: border-box;
+    min-width: 0;
 }
 
-/* CONFIGURAÇÕES GERAIS */
+html {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
 body {
     margin: 0;
+    max-width: 100%;
     font-family: var(--fonte-principal);
     background-color: var(--cor-fundo);
     color: var(--cor-texto);
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 h1, h2, h3 {
     font-family: var(--fonte-titulos);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 /* CABEÇALHO */
@@ -53,11 +64,56 @@ header h1 {
     font-size: 2rem;
 }
 
-/* MENU */
-nav {
-    background-color: var(--cor-menu);
+/* =========================================
+   MENU DE NAVEGAÇÃO
+========================================= */
+
+/* Esconde o checkbox */
+#menu-toggle {
+    display: none;
 }
 
+/* Botão abrir */
+.abrir-menu {
+    display: block;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1002;
+    padding: 8px 14px;
+    background-color: var(--cor-menu);
+    color: white;
+    font-size: 28px;
+    line-height: 1.2;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Menu escondido inicialmente */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    background-color: var(--cor-menu);
+    z-index: 1001;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+/* Botão fechar */
+.fechar-menu {
+    display: block;
+    color: white;
+    font-size: 32px;
+    text-align: right;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+/* Lista do menu */
 .menu-lista {
     list-style: none;
     margin: 0;
@@ -76,7 +132,28 @@ nav {
     background-color: var(--cor-menu-hover);
 }
 
-/* CONTEÚDO */
+/* Abre o menu ao clicar */
+#menu-toggle:checked ~ nav {
+    transform: translateX(0);
+}
+
+/* Esconde botão abrir quando menu está aberto */
+#menu-toggle:checked ~ .abrir-menu {
+    display: none;
+}
+
+/* Abre o menu ao passar o mouse */
+@media (hover: hover) {
+    .abrir-menu:hover ~ nav,
+    nav:hover {
+        transform: translateX(0);
+    }
+}
+
+/* =========================================
+   CONTEÚDO
+========================================= */
+
 main {
     padding: var(--espacamento);
 }
@@ -130,41 +207,20 @@ footer {
 }
 
 /* =========================================
-   COMPUTADOR
+   COMPUTADORES E TELAS GRANDES
 ========================================= */
+
 @media (min-width: 768px) {
 
-    /* MENU VERTICAL FIXO */
-    nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 220px;
-        height: 100vh;
-        overflow-y: auto;
-    }
-
-    .menu-lista {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .menu-lista a {
-        padding: 20px;
-    }
-
-    /* CABEÇALHO DESLOCADO */
     header {
-        margin-left: 220px;
+        margin-left: 0;
     }
 
-    /* CONTEÚDO DESLOCADO */
     main {
-        margin-left: 220px;
         padding: 30px;
     }
 
-    /* OBJETOS TEMA EM 2 COLUNAS */
+    /* Objetos tema em duas colunas */
     main section {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -181,6 +237,78 @@ footer {
     }
 
     footer {
-        margin-left: 220px;
+        margin-left: 0;
     }
 }
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 767px) {
+
+    header {
+        padding: 65px 15px 25px;
+    }
+
+    header h1 {
+        font-size: 1.7rem;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    main section {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    article {
+        margin-bottom: 0;
+    }
+
+    article img {
+        height: 200px;
+    }
+
+    footer {
+        padding: 15px;
+    }
+}
+
+/* =========================================
+   IMPRESSÃO
+========================================= */
+
+@media print {
+
+    nav,
+    .abrir-menu,
+    .fechar-menu,
+    #menu-toggle {
+        display: none !important;
+    }
+
+    header,
+    main,
+    footer {
+        margin: 0 !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    main section {
+        display: block;
+    }
+
+    article {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+   }
+
